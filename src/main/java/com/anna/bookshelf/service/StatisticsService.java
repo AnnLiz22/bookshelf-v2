@@ -1,5 +1,6 @@
 package com.anna.bookshelf.service;
 
+import com.anna.bookshelf.dto.StatisticsResponse;
 import com.anna.bookshelf.model.Book;
 import com.anna.bookshelf.model.Genre;
 import com.anna.bookshelf.model.ReadingStatus;
@@ -16,6 +17,16 @@ public class StatisticsService {
 
   public StatisticsService(BookRepository bookRepository) {
     this.bookRepository = bookRepository;
+  }
+
+  public StatisticsResponse getAllStatistics(){
+    Long numberOfBooks = bookRepository.count();
+    Map<String, Long> numOfBooksForReadingStatus = getNumOfBooksForEachReadingStatus();
+    Map<Genre, Long> numOfBooksForGenre = getNumOfBooksForEachGenre();
+    Map.Entry<Genre, Long> topGenre = getTheMostPopularGenre();
+
+    return new StatisticsResponse(numberOfBooks, numOfBooksForReadingStatus,
+        numOfBooksForGenre, topGenre);
   }
 
   public Long getNumberOfBooks(){

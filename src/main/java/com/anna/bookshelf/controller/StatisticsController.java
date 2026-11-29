@@ -1,7 +1,7 @@
 package com.anna.bookshelf.controller;
 
+import com.anna.bookshelf.dto.StatisticsResponse;
 import com.anna.bookshelf.model.Genre;
-import com.anna.bookshelf.model.ReadingStatus;
 import com.anna.bookshelf.service.StatisticsService;
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,8 +18,8 @@ public class StatisticsController {
     this.statisticsService = statisticsService;
   }
   @GetMapping
-  public Long showNumOfBooks(){
-  return statisticsService.getNumberOfBooks();
+  public StatisticsResponse showStatistics(){
+  return statisticsService.getAllStatistics();
   }
 
   @GetMapping("/bookStatus")
