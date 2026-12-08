@@ -17,14 +17,18 @@ public class ExternalBookService {
 
   private final BookRepository bookRepository;
   private final AuthorRepository authorRepository;
+  private final GoogleBookService googleBookService;
 
-  public ExternalBookService(BookRepository bookRepository, AuthorRepository authorRepository) {
+  public ExternalBookService(BookRepository bookRepository, AuthorRepository authorRepository,
+                             GoogleBookService googleBookService) {
     this.bookRepository = bookRepository;
     this.authorRepository = authorRepository;
+    this.googleBookService = googleBookService;
   }
 
-  public BookResponse importBook(ExternalBookResponse googleBook) {
+  public BookResponse importBook(String bookId) {
 
+    ExternalBookResponse googleBook = googleBookService.getBookById(bookId);
     String title = googleBook.title();
     String authorName = googleBook.googleBookAuthors().get(0);
 
